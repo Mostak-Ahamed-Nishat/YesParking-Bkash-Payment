@@ -5,7 +5,7 @@ How to test the bKash payment module by hand (Postman / browser), and what resul
 > **Status (2026-11-28):** bKash sandbox rejects our callback URL (`2049 Invalid Merchant Callback URL`).
 > Until bKash registers the callback URL for this merchant, a real payment cannot be created, so only the
 > cases marked **Now** in §6 can be tested. Everything else is ready and covered by automated tests with a
-> stubbed bKash (89 tests, `scripts\test.ps1`).
+> stubbed bKash (97 tests, `scripts\test.ps1`).
 
 ## 0. Quick start (local)
 
