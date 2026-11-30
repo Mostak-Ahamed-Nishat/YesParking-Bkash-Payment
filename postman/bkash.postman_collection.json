@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "Yes Parking - bKash",
+    "description": "bKash payment APIs. Import together with bkash-local.postman_environment.json (created by scripts\\seed.ps1). Expected results: docs/API_TEST_GUIDE.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "1. Advance payment",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": "{{baseUrl}}/api/v2/bkash/bookings/{{advanceBookingId}}/advance-payment"
+      }
+    },
+    {
+      "name": "2. Extend payment",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"package\": \"{{extendPackageId}}\" }" },
+        "url": "{{baseUrl}}/api/v2/bkash/bookings/{{extendBookingId}}/extend-payment"
+      }
+    },
+    {
+      "name": "3. Due payment",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": "{{baseUrl}}/api/v2/bkash/bookings/{{dueBookingId}}/extend-due-payment"
+      }
+    },
+    {
+      "name": "Error: no token (expect status 401)",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "PUT",
+        "header": [],
+        "url": "{{baseUrl}}/api/v2/bkash/bookings/{{advanceBookingId}}/advance-payment"
+      }
+    },
+    {
+      "name": "Error: invalid booking id (expect validation error)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{baseUrl}}/api/v2/bkash/bookings/abc/advance-payment"
+      }
+    },
+    {
+      "name": "Callback with bad params (expect 302 to /web/bkash/failed/unknown)",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/web/bkash/callback?paymentID=x&status=wrong"
+      }
+    },
+    {
+      "name": "Result page: pending",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/web/bkash/pending/test"
+      }
+    }
+  ]
+}
