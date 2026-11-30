@@ -131,7 +131,7 @@ WebView result URLs the app must watch: `/web/bkash/success/:id`, `/web/bkash/fa
 
 ## 6. Status and known blocker
 
-Phases 0–5b are done and verified (type-check clean, 89 automated tests, independent audits). What remains is **Phase 6: real sandbox / live verification**, which is blocked outside the code:
+Phases 0–5b are done and verified (type-check clean, 97 automated tests, independent audits). The bKash sandbox accepts our credentials and Authorization header (checked 2026-11-30). What remains is **Phase 6: real sandbox / live verification**, which is blocked outside the code:
 
 - bKash rejects our callback URL with error `2049`. The public https callback domain must be registered for this merchant with bKash.
 - The **live** base URL is not published in the bKash docs. `BASE_URL.live` in `src/config/bkash.ts` is intentionally empty, so live mode stays "not configured" until bKash confirms it.
